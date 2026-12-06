@@ -1,0 +1,90 @@
+import data from './buenosdias.json' with { type: 'json' };
+
+const ARCHIVE = 'archivo';
+const VIDEO_EXTENSIONS = ['mov', 'mp4', 'webm'];
+
+const app = document.getElementById('app');
+const days = [...data].sort((a, b) => a.date.localeCompare(b.date));
+const byDate = new Map(days.map(day => [day.date, day]));
+
+function el(tag, props = {}, children = []) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+function isVideo(path) {
+  return VIDEO_EXTENSIONS.includes(path.split('.').pop().toLowerCase());
+}
+
+function formatDate(date) {
+  return new Date(`${date}T00:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function pickRandom(excludedDate) {
+  const candidates = days.length > 1 ? days.filter(day => day.date !== excludedDate) : days;
+  return candidates[Math.floor(Math.random() * candidates.length)];
+}
+
+function createMedia(day, isThumbnail) {
+  if (isVideo(day.media)) {
+    return isThumbnail
+      ? el('video', { src: day.media, preload: 'metadata', muted: true, playsInline: true })
+      : el('video', { src: day.media, controls: true, playsInline: true, className: 'day-media' });
+  }
+
+  return isThumbnail
+    ? el('img', { src: day.media, alt: formatDate(day.date), loading: 'lazy' })
+    : el('img', { src: day.media, alt: `Buenos días del ${formatDate(day.date)}`, className: 'day-media' });
+}
+
+function renderDay(day) {
+  document.title = `Buenos días · ${formatDate(day.date)}`;
+  app.replaceChildren(
+    el('article', { className: 'day' }, [
+      createMedia(day, false),
+      el('div', { className: 'day-info' }, [
+        el('time', { className: 'day-date', dateTime: day.date, textContent: formatDate(day.date) }),
+        el('p', { className: 'day-text', textContent: day.text }),
+        el('nav', {}, [
+          el('a', { href: day.url, textContent: 'Ver en X', target: '_blank', rel: 'noopener' }),
+          el('a', { href: `#${pickRandom(day.date).date}`, textContent: 'Otro' }),
+          el('a', { href: `#${ARCHIVE}`, textContent: 'Archivo' }),
+        ]),
+      ]),
+    ]),
+  );
+}
+
+function renderArchive() {
+  document.title = 'Buenos días · Archivo';
+  const years = Map.groupBy(days, day => day.date.slice(0, 4));
+  app.replaceChildren(
+    el('section', { className: 'archive' }, [...years].map(([year, yearDays]) =>
+      el('section', {}, [
+        el('h2', { textContent: year }),
+        el('div', { className: 'archive-grid' }, yearDays.map(day =>
+          el('a', { href: `#${day.date}`, title: formatDate(day.date) }, [createMedia(day, true)]),
+        )),
+      ]),
+    )),
+  );
+}
+
+function route() {
+  const hash = decodeURIComponent(location.hash.slice(1));
+
+  if (hash === ARCHIVE) {
+    renderArchive();
+  } else if (byDate.has(hash)) {
+    renderDay(byDate.get(hash));
+  } else if (days.length > 0) {
+    location.replace(`#${pickRandom().date}`);
+    return;
+  }
+
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', route);
+route();

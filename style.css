@@ -1,0 +1,130 @@
+@font-face {
+  font-family: 'MiPrimerTipoBueno';
+  src: url('fonts/mi_primer_tipo_bueno.ttf') format('truetype');
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: #fff;
+  color: #222;
+  font-family: 'MiPrimerTipoBueno', sans-serif;
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+}
+
+body {
+  margin: 0;
+  padding:
+    max(1rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+}
+
+a {
+  color: inherit;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 40rem;
+  min-height: calc(100dvh - 2rem);
+  margin: 0 auto;
+}
+
+.day-media {
+  display: block;
+  max-width: 100%;
+  max-height: 70dvh;
+  object-fit: contain;
+}
+
+.day-info {
+  text-align: center;
+}
+
+.day-date {
+  font-size: 0.9em;
+}
+
+.day-text {
+  margin: 0.5em 0;
+  font-size: 1.5em;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.5rem;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.5rem;
+}
+
+@media (orientation: landscape) and (min-aspect-ratio: 4/3) {
+  .day {
+    flex-direction: row;
+    gap: 2rem;
+    max-width: 90rem;
+  }
+
+  .day-media {
+    max-width: calc(100% - 16rem);
+    max-height: calc(100dvh - 2rem);
+  }
+
+  .day-info {
+    flex: 1 1 14rem;
+    max-width: 30rem;
+    text-align: left;
+  }
+
+  nav {
+    justify-content: flex-start;
+  }
+
+  nav a:first-child {
+    padding-left: 0;
+  }
+}
+
+.archive {
+  max-width: 90rem;
+  margin: 0 auto;
+}
+
+.archive h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-weight: normal;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: 0.5rem;
+}
+
+.archive-grid img,
+.archive-grid video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #f2f2f2;
+}
