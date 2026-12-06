@@ -40,9 +40,15 @@ main {
 }
 
 footer {
+  max-width: 40rem;
+  margin: 0 auto;
   padding-top: 1rem;
   font-size: 0.8em;
   text-align: center;
+}
+
+footer p {
+  margin: 0.25rem 0;
 }
 
 .day {
@@ -101,7 +107,7 @@ nav a {
 
   .day-media {
     max-width: calc(100% - 16rem);
-    max-height: calc(100dvh - 5rem);
+    max-height: calc(100dvh - 8rem);
   }
 
   .day-info {
