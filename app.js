@@ -7,6 +7,8 @@ const app = document.getElementById('app');
 const days = [...data].sort((a, b) => a.date.localeCompare(b.date));
 const byDate = new Map(days.map(day => [day.date, day]));
 
+let shownDate;
+
 function el(tag, props = {}, children = []) {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
@@ -38,7 +40,27 @@ function createMedia(day, isThumbnail) {
     : el('img', { src: day.media, alt: `Buenos días del ${formatDate(day.date)}`, className: 'day-media' });
 }
 
+function showRandom(event) {
+  event.preventDefault();
+  history.pushState(null, '', location.pathname);
+  route();
+}
+
+async function share(day, button) {
+  const url = `${location.origin}${location.pathname}#${day.date}`;
+
+  if (navigator.share) {
+    await navigator.share({ title: document.title, url }).catch(() => {});
+    return;
+  }
+
+  await navigator.clipboard.writeText(url);
+  button.textContent = 'Copiado';
+  setTimeout(() => { button.textContent = 'Compartir'; }, 2000);
+}
+
 function renderDay(day) {
+  shownDate = day.date;
   document.title = `Buenos días · ${formatDate(day.date)}`;
   app.replaceChildren(
     el('article', { className: 'day' }, [
@@ -51,7 +73,8 @@ function renderDay(day) {
         ]),
         el('p', { className: 'day-text', textContent: day.text }),
         el('nav', {}, [
-          el('a', { href: `#${pickRandom(day.date).date}`, textContent: 'Otro' }),
+          el('button', { type: 'button', textContent: 'Compartir', onclick: event => share(day, event.currentTarget) }),
+          el('a', { href: location.pathname, textContent: 'Otro', onclick: showRandom }),
           el('a', { href: `#${ARCHIVE}`, textContent: 'Archivo' }),
         ]),
       ]),
@@ -82,12 +105,15 @@ function route() {
   } else if (byDate.has(hash)) {
     renderDay(byDate.get(hash));
   } else if (days.length > 0) {
-    location.replace(`#${pickRandom().date}`);
-    return;
+    if (hash) {
+      history.replaceState(null, '', location.pathname);
+    }
+
+    renderDay(pickRandom(shownDate));
   }
 
   window.scrollTo(0, 0);
 }
 
-window.addEventListener('hashchange', route);
+window.addEventListener('popstate', route);
 route();
