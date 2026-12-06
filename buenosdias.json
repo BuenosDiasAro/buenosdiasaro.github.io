@@ -1,49 +1,49 @@
 [
   {
     "date": "2014-02-10",
-    "media": "media/2014-02-10.svg",
+    "media": "https://picsum.photos/seed/2014-02-10/1200/900",
     "text": "Buenos días",
     "url": "https://x.com/reinoso_alvaro/status/1000000000000000001"
   },
   {
     "date": "2014-11-03",
-    "media": "media/2014-11-03.svg",
+    "media": "https://picsum.photos/seed/2014-11-03/900/1200",
     "text": "Buenos días, lunes \"bonito\" ☀️",
     "url": "https://x.com/reinoso_alvaro/status/1000000000000000002"
   },
   {
     "date": "2015-03-02",
-    "media": "media/2015-03-02.svg",
+    "media": "https://picsum.photos/seed/2015-03-02/1200/1200",
     "text": "Buenos días.\nHoy toca café doble.",
     "url": "https://x.com/reinoso_alvaro/status/1000000000000000003"
   },
   {
     "date": "2015-07-21",
-    "media": "media/2015-07-21.svg",
+    "media": "https://picsum.photos/seed/2015-07-21/1600/900",
     "text": "Buenos días desde la playa 🌊 con un texto algo más largo de lo normal para comprobar cómo se reparte en varias líneas en pantallas pequeñas",
     "url": "https://x.com/reinoso_alvaro/status/1000000000000000004"
   },
   {
     "date": "2016-01-15",
-    "media": "media/2016-01-15.svg",
+    "media": "https://picsum.photos/seed/2016-01-15/900/1600",
     "text": "Buenos días <b>frío</b>",
     "url": "https://x.com/reinoso_alvaro/status/1000000000000000005"
   },
   {
     "date": "2016-09-30",
-    "media": "media/2016-09-30.svg",
+    "media": "https://picsum.photos/seed/2016-09-30/1200/900",
     "text": "Buenos días",
     "url": "https://x.com/reinoso_alvaro/status/1000000000000000006"
   },
   {
     "date": "2017-05-08",
-    "media": "media/2017-05-08.svg",
+    "media": "https://picsum.photos/seed/2017-05-08/1000/1000",
     "text": "Buenos días 🙂",
     "url": "https://x.com/reinoso_alvaro/status/1000000000000000007"
   },
   {
     "date": "2018-04-12",
-    "media": "media/2018-04-12.mp4",
+    "media": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
     "text": "Buenos días (vídeo)",
     "url": "https://x.com/reinoso_alvaro/status/1000000000000000008"
   }
