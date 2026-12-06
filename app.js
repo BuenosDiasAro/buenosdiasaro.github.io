@@ -44,10 +44,13 @@ function renderDay(day) {
     el('article', { className: 'day' }, [
       createMedia(day, false),
       el('div', { className: 'day-info' }, [
-        el('time', { className: 'day-date', dateTime: day.date, textContent: formatDate(day.date) }),
+        el('p', { className: 'day-meta' }, [
+          el('time', { dateTime: day.date, textContent: formatDate(day.date) }),
+          ' · ',
+          el('a', { href: day.url, textContent: 'Fuente', target: '_blank', rel: 'noopener' }),
+        ]),
         el('p', { className: 'day-text', textContent: day.text }),
         el('nav', {}, [
-          el('a', { href: day.url, textContent: 'Ver en X', target: '_blank', rel: 'noopener' }),
           el('a', { href: `#${pickRandom(day.date).date}`, textContent: 'Otro' }),
           el('a', { href: `#${ARCHIVE}`, textContent: 'Archivo' }),
         ]),
