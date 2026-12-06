@@ -18,6 +18,9 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   margin: 0;
   padding:
     max(1rem, env(safe-area-inset-top))
@@ -30,14 +33,26 @@ a {
   color: inherit;
 }
 
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+footer {
+  padding-top: 1rem;
+  font-size: 0.8em;
+  text-align: center;
+}
+
 .day {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 1rem;
   max-width: 40rem;
-  min-height: calc(100dvh - 2rem);
   margin: 0 auto;
 }
 
@@ -86,7 +101,7 @@ nav a {
 
   .day-media {
     max-width: calc(100% - 16rem);
-    max-height: calc(100dvh - 2rem);
+    max-height: calc(100dvh - 5rem);
   }
 
   .day-info {
