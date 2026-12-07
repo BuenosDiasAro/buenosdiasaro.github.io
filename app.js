@@ -148,7 +148,7 @@ function renderArchive(year) {
         el('a', { href: `#${ARCHIVE}/${item}`, textContent: item, ariaCurrent: item === year ? 'page' : null }),
       )),
       el('div', { className: 'archive-grid' }, byYear.get(year).map(day =>
-        el('a', { href: `#${day.date}`, title: formatDate(day.date), className: isVideo(day.media[0].file) ? 'is-video' : '' }, [
+        el('a', { href: `#${day.date}`, title: formatDate(day.date) }, [
           el('img', { src: thumbnailOf(day.media[0].file), alt: formatDate(day.date), loading: 'lazy' }),
           el('span', { textContent: formatDayAndMonth(day.date) }),
         ]),
