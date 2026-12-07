@@ -154,10 +154,13 @@ nav button {
   margin: 0 auto;
 }
 
-.archive h2 {
-  margin: 1.5rem 0 0.5rem;
-  font-size: 1.5em;
-  font-weight: normal;
+.archive-years {
+  margin-bottom: 1rem;
+}
+
+.archive-years a[aria-current='page'] {
+  text-decoration: none;
+  font-weight: bold;
 }
 
 .archive-grid {
@@ -167,8 +170,21 @@ nav button {
 }
 
 .archive-grid a {
+  position: relative;
   text-align: center;
   text-decoration: none;
+}
+
+.archive-grid a.is-video::after {
+  content: '▶';
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  padding: 0 0.3rem;
+  border-radius: 0.25rem;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: 0.75em;
 }
 
 .archive-grid span {
@@ -176,8 +192,7 @@ nav button {
   margin-top: 0.1rem;
 }
 
-.archive-grid img,
-.archive-grid video {
+.archive-grid img {
   display: block;
   width: 100%;
   aspect-ratio: 1;

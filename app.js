@@ -8,15 +8,10 @@ const app = document.getElementById('app');
 const footer = document.querySelector('footer');
 const days = [...data].sort((a, b) => a.date.localeCompare(b.date));
 const byDate = new Map(days.map(day => [day.date, day]));
+const byYear = Map.groupBy(days, day => day.date.slice(0, 4));
+const years = [...byYear.keys()];
 
 let shownDate;
-
-const lazyVideos = new IntersectionObserver(entries => {
-  for (const entry of entries.filter(entry => entry.isIntersecting)) {
-    entry.target.src = entry.target.dataset.src;
-    lazyVideos.unobserve(entry.target);
-  }
-}, { rootMargin: '200px' });
 
 function el(tag, props = {}, children = []) {
   const node = Object.assign(document.createElement(tag), props);
@@ -41,22 +36,14 @@ function pickRandom(excludedDate) {
   return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
-function createLazyVideo(file) {
-  const video = el('video', { preload: 'metadata', muted: true, playsInline: true });
-  video.dataset.src = file;
-  lazyVideos.observe(video);
-  return video;
+function thumbnailOf(file) {
+  const name = file.split('/').pop();
+  return `thumbs/${name.slice(0, name.lastIndexOf('.'))}.webp`;
 }
 
-function createMedia(file, date, isThumbnail) {
-  if (isVideo(file)) {
-    return isThumbnail
-      ? createLazyVideo(file)
-      : el('video', { src: file, controls: true, playsInline: true, className: 'day-media' });
-  }
-
-  return isThumbnail
-    ? el('img', { src: file, alt: formatDate(date), loading: 'lazy' })
+function createMedia(file, date) {
+  return isVideo(file)
+    ? el('video', { src: file, controls: true, playsInline: true, className: 'day-media' })
     : el('img', { src: file, alt: `¡Buenos días! · ${formatDate(date)}`, className: 'day-media' });
 }
 
@@ -95,7 +82,7 @@ function renderDay(day) {
   shownDate = day.date;
   document.title = `¡Buenos días! · ${formatDate(day.date)}`;
 
-  const media = day.media.map(item => createMedia(item.file, day.date, false));
+  const media = day.media.map(item => createMedia(item.file, day.date));
   const source = el('a', { textContent: 'Fuente', target: '_blank', rel: 'noopener' });
   const counter = el('span');
   let index = 0;
@@ -153,22 +140,20 @@ function renderAbout() {
   );
 }
 
-function renderArchive() {
-  document.title = '¡Buenos días! · Archivo';
-  lazyVideos.disconnect();
-  const years = Map.groupBy(days, day => day.date.slice(0, 4));
+function renderArchive(year) {
+  document.title = `¡Buenos días! · Archivo ${year}`;
   app.replaceChildren(
-    el('section', { className: 'archive' }, [...years].map(([year, yearDays]) =>
-      el('section', {}, [
-        el('h2', { textContent: year }),
-        el('div', { className: 'archive-grid' }, yearDays.map(day =>
-          el('a', { href: `#${day.date}`, title: formatDate(day.date) }, [
-            createMedia(day.media[0].file, day.date, true),
-            el('span', { textContent: formatDayAndMonth(day.date) }),
-          ]),
-        )),
-      ]),
-    )),
+    el('section', { className: 'archive' }, [
+      el('nav', { className: 'archive-years', ariaLabel: 'Años' }, years.map(item =>
+        el('a', { href: `#${ARCHIVE}/${item}`, textContent: item, ariaCurrent: item === year ? 'page' : null }),
+      )),
+      el('div', { className: 'archive-grid' }, byYear.get(year).map(day =>
+        el('a', { href: `#${day.date}`, title: formatDate(day.date), className: isVideo(day.media[0].file) ? 'is-video' : '' }, [
+          el('img', { src: thumbnailOf(day.media[0].file), alt: formatDate(day.date), loading: 'lazy' }),
+          el('span', { textContent: formatDayAndMonth(day.date) }),
+        ]),
+      )),
+    ]),
   );
 }
 
@@ -176,8 +161,15 @@ function route() {
   const hash = decodeURIComponent(location.hash.slice(1));
   footer.hidden = hash === ABOUT;
 
-  if (hash === ARCHIVE) {
-    renderArchive();
+  if (hash === ARCHIVE || hash.startsWith(`${ARCHIVE}/`)) {
+    const year = hash.slice(ARCHIVE.length + 1);
+
+    if (byYear.has(year)) {
+      renderArchive(year);
+    } else {
+      history.replaceState(null, '', `#${ARCHIVE}/${years[0]}`);
+      renderArchive(years[0]);
+    }
   } else if (hash === ABOUT) {
     renderAbout();
   } else if (byDate.has(hash)) {
