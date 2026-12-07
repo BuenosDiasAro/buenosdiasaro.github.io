@@ -27,7 +27,11 @@ function isVideo(path) {
 }
 
 function formatDate(date) {
-  return new Date(`${date}T00:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  return new Date(`${date}T00:00:00`).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function formatDayAndMonth(date) {
+  return new Date(`${date}T00:00:00`).toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
 function pickRandom(excludedDate) {
@@ -147,7 +151,10 @@ function renderArchive() {
       el('section', {}, [
         el('h2', { textContent: year }),
         el('div', { className: 'archive-grid' }, yearDays.map(day =>
-          el('a', { href: `#${day.date}`, title: formatDate(day.date) }, [createMedia(day.media[0].file, day.date, true)]),
+          el('a', { href: `#${day.date}`, title: formatDate(day.date) }, [
+            createMedia(day.media[0].file, day.date, true),
+            el('span', { textContent: formatDayAndMonth(day.date) }),
+          ]),
         )),
       ]),
     )),

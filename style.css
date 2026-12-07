@@ -163,6 +163,17 @@ nav button {
   gap: 0.5rem;
 }
 
+.archive-grid a {
+  text-align: center;
+  text-decoration: none;
+}
+
+.archive-grid span {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.85em;
+}
+
 .archive-grid img,
 .archive-grid video {
   display: block;
