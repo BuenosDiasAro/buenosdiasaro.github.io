@@ -252,18 +252,6 @@
         : el('img', { src: file, alt: `¡Buenos días! · ${formatDate(date)}`, className: 'day-media' });
     }
 
-    function onSwipe(node, callback) {
-      let startX;
-      node.addEventListener('touchstart', event => { startX = event.touches[0].clientX; }, { passive: true });
-      node.addEventListener('touchend', event => {
-        const deltaX = event.changedTouches[0].clientX - startX;
-
-        if (Math.abs(deltaX) > 50) {
-          callback(deltaX < 0 ? 1 : -1);
-        }
-      });
-    }
-
     async function share(day, button) {
       const url = `${location.origin}${location.pathname}#${day.date}`;
 
@@ -305,7 +293,6 @@
         ])]
         : [];
 
-      media.filter(node => node.tagName === 'IMG').forEach(node => onSwipe(node, delta => show(index + delta)));
       show(0);
 
       app.replaceChildren(
