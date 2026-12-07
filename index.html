@@ -282,7 +282,6 @@
       document.title = `¡Buenos días! · ${formatDate(day.date)}`;
 
       const media = day.media.map(item => createMedia(item.file, day.date));
-      const source = el('a', { textContent: 'Fuente', target: '_blank', rel: 'noopener' });
       const counter = el('span');
       let index = 0;
 
@@ -295,7 +294,6 @@
             node.pause();
           }
         });
-        source.href = day.media[index].url;
         counter.textContent = `${index + 1}/${media.length}`;
       }
 
@@ -317,8 +315,6 @@
             ...carousel,
             el('p', { className: 'day-meta' }, [
               el('time', { dateTime: day.date, textContent: formatDate(day.date) }),
-              ' · ',
-              source,
             ]),
             el('nav', {}, [
               el('a', { href: `#${ARCHIVE}`, textContent: 'Archivo' }),
