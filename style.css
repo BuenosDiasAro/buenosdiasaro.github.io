@@ -186,14 +186,22 @@ nav button {
 @media (max-width: 48rem), (max-height: 30rem) {
   .day-meta,
   .day-carousel {
-    font-size: 1.15em;
+    font-size: 1.45em;
   }
 
   nav {
-    font-size: 1.25em;
+    font-size: 1.6em;
   }
 
   footer {
-    font-size: 0.95em;
+    font-size: 1.2em;
+  }
+
+  .archive h2 {
+    font-size: 2em;
+  }
+
+  .archive-grid span {
+    font-size: 1.1em;
   }
 }
