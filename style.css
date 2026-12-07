@@ -40,15 +40,18 @@ main {
 }
 
 footer {
-  max-width: 40rem;
-  margin: 0 auto;
   padding-top: 1rem;
-  font-size: 0.8em;
   text-align: center;
 }
 
-footer p {
-  margin: 0.25rem 0;
+.about {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 40rem;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .day {
@@ -79,7 +82,6 @@ footer p {
 
 .day-meta {
   margin: 0;
-  font-size: 0.9em;
 }
 
 .day-carousel {
@@ -128,7 +130,7 @@ nav button {
 
   .day-media {
     max-width: calc(100% - 16rem);
-    max-height: calc(100dvh - 8rem);
+    max-height: calc(100dvh - 6rem);
   }
 
   .day-info {
@@ -137,11 +139,11 @@ nav button {
     text-align: left;
   }
 
-  nav {
+  .day-info nav {
     justify-content: flex-start;
   }
 
-  nav > :first-child,
+  .day-info nav > :first-child,
   .day-carousel > :first-child {
     padding-left: 0;
   }
@@ -154,6 +156,7 @@ nav button {
 
 .archive h2 {
   margin: 1.5rem 0 0.5rem;
+  font-size: 1.5em;
   font-weight: normal;
 }
 
@@ -171,7 +174,6 @@ nav button {
 .archive-grid span {
   display: block;
   margin-top: 0.1rem;
-  font-size: 0.85em;
 }
 
 .archive-grid img,
@@ -184,24 +186,7 @@ nav button {
 }
 
 @media (max-width: 48rem), (max-height: 30rem) {
-  .day-meta,
-  .day-carousel {
-    font-size: 1.45em;
-  }
-
-  nav {
-    font-size: 1.6em;
-  }
-
-  footer {
-    font-size: 1.2em;
-  }
-
-  .archive h2 {
-    font-size: 2em;
-  }
-
-  .archive-grid span {
-    font-size: 1.1em;
+  html {
+    font-size: 1.5rem;
   }
 }

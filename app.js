@@ -1,9 +1,11 @@
 import data from './buenosdias.json' with { type: 'json' };
 
+const ABOUT = 'acerca';
 const ARCHIVE = 'archivo';
 const VIDEO_EXTENSIONS = ['mov', 'mp4', 'webm'];
 
 const app = document.getElementById('app');
+const footer = document.querySelector('footer');
 const days = [...data].sort((a, b) => a.date.localeCompare(b.date));
 const byDate = new Map(days.map(day => [day.date, day]));
 
@@ -142,6 +144,15 @@ function renderDay(day) {
   );
 }
 
+function renderAbout() {
+  document.title = 'Buenos días · Acerca de';
+  app.replaceChildren(
+    el('section', { className: 'about' }, [
+      document.getElementById('acerca').content.cloneNode(true),
+    ]),
+  );
+}
+
 function renderArchive() {
   document.title = 'Buenos días · Archivo';
   lazyVideos.disconnect();
@@ -163,9 +174,12 @@ function renderArchive() {
 
 function route() {
   const hash = decodeURIComponent(location.hash.slice(1));
+  footer.hidden = hash === ABOUT;
 
   if (hash === ARCHIVE) {
     renderArchive();
+  } else if (hash === ABOUT) {
+    renderAbout();
   } else if (byDate.has(hash)) {
     renderDay(byDate.get(hash));
   } else if (days.length > 0) {
