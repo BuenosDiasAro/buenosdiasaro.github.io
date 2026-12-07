@@ -264,12 +264,6 @@
       });
     }
 
-    function showRandom(event) {
-      event.preventDefault();
-      history.pushState(null, '', location.pathname);
-      route();
-    }
-
     async function share(day, button) {
       const url = `${location.origin}${location.pathname}#${day.date}`;
 
@@ -327,9 +321,8 @@
               source,
             ]),
             el('nav', {}, [
-              el('button', { type: 'button', textContent: 'Compartir', onclick: event => share(day, event.currentTarget) }),
-              el('a', { href: location.pathname, textContent: 'Otro', onclick: showRandom }),
               el('a', { href: `#${ARCHIVE}`, textContent: 'Archivo' }),
+              el('button', { type: 'button', textContent: 'Compartir', onclick: event => share(day, event.currentTarget) }),
             ]),
           ]),
         ]),
