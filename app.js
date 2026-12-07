@@ -9,6 +9,13 @@ const byDate = new Map(days.map(day => [day.date, day]));
 
 let shownDate;
 
+const lazyVideos = new IntersectionObserver(entries => {
+  for (const entry of entries.filter(entry => entry.isIntersecting)) {
+    entry.target.src = entry.target.dataset.src;
+    lazyVideos.unobserve(entry.target);
+  }
+}, { rootMargin: '200px' });
+
 function el(tag, props = {}, children = []) {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
@@ -28,10 +35,17 @@ function pickRandom(excludedDate) {
   return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
+function createLazyVideo(file) {
+  const video = el('video', { preload: 'metadata', muted: true, playsInline: true });
+  video.dataset.src = file;
+  lazyVideos.observe(video);
+  return video;
+}
+
 function createMedia(file, date, isThumbnail) {
   if (isVideo(file)) {
     return isThumbnail
-      ? el('video', { src: file, preload: 'metadata', muted: true, playsInline: true })
+      ? createLazyVideo(file)
       : el('video', { src: file, controls: true, playsInline: true, className: 'day-media' });
   }
 
@@ -126,6 +140,7 @@ function renderDay(day) {
 
 function renderArchive() {
   document.title = 'Buenos días · Archivo';
+  lazyVideos.disconnect();
   const years = Map.groupBy(days, day => day.date.slice(0, 4));
   app.replaceChildren(
     el('section', { className: 'archive' }, [...years].map(([year, yearDays]) =>
