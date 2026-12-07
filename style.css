@@ -73,9 +73,26 @@ footer p {
   text-align: center;
 }
 
+.day-media[hidden] {
+  display: none;
+}
+
 .day-meta {
   margin: 0;
   font-size: 0.9em;
+}
+
+.day-carousel {
+  margin: 0 0 0.25rem;
+}
+
+.day-carousel button {
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 .day-text {
@@ -131,7 +148,8 @@ nav button {
     justify-content: flex-start;
   }
 
-  nav > :first-child {
+  nav > :first-child,
+  .day-carousel > :first-child {
     padding-left: 0;
   }
 }

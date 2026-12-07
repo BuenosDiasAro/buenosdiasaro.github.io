@@ -28,16 +28,28 @@ function pickRandom(excludedDate) {
   return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
-function createMedia(day, isThumbnail) {
-  if (isVideo(day.media)) {
+function createMedia(file, date, isThumbnail) {
+  if (isVideo(file)) {
     return isThumbnail
-      ? el('video', { src: day.media, preload: 'metadata', muted: true, playsInline: true })
-      : el('video', { src: day.media, controls: true, playsInline: true, className: 'day-media' });
+      ? el('video', { src: file, preload: 'metadata', muted: true, playsInline: true })
+      : el('video', { src: file, controls: true, playsInline: true, className: 'day-media' });
   }
 
   return isThumbnail
-    ? el('img', { src: day.media, alt: formatDate(day.date), loading: 'lazy' })
-    : el('img', { src: day.media, alt: `Buenos días del ${formatDate(day.date)}`, className: 'day-media' });
+    ? el('img', { src: file, alt: formatDate(date), loading: 'lazy' })
+    : el('img', { src: file, alt: `Buenos días del ${formatDate(date)}`, className: 'day-media' });
+}
+
+function onSwipe(node, callback) {
+  let startX;
+  node.addEventListener('touchstart', event => { startX = event.touches[0].clientX; }, { passive: true });
+  node.addEventListener('touchend', event => {
+    const deltaX = event.changedTouches[0].clientX - startX;
+
+    if (Math.abs(deltaX) > 50) {
+      callback(deltaX < 0 ? 1 : -1);
+    }
+  });
 }
 
 function showRandom(event) {
@@ -62,16 +74,49 @@ async function share(day, button) {
 function renderDay(day) {
   shownDate = day.date;
   document.title = `Buenos días · ${formatDate(day.date)}`;
+
+  const media = day.media.map(item => createMedia(item.file, day.date, false));
+  const source = el('a', { textContent: 'Fuente', target: '_blank', rel: 'noopener' });
+  const text = el('p', { className: 'day-text' });
+  const counter = el('span');
+  let index = 0;
+
+  function show(newIndex) {
+    index = (newIndex + media.length) % media.length;
+    media.forEach((node, i) => {
+      node.hidden = i !== index;
+
+      if (node.hidden && node.pause) {
+        node.pause();
+      }
+    });
+    source.href = day.media[index].url;
+    text.textContent = day.media[index].text;
+    counter.textContent = `${index + 1}/${media.length}`;
+  }
+
+  const carousel = media.length > 1
+    ? [el('p', { className: 'day-carousel' }, [
+      el('button', { type: 'button', textContent: '<', ariaLabel: 'Anterior', onclick: () => show(index - 1) }),
+      counter,
+      el('button', { type: 'button', textContent: '>', ariaLabel: 'Siguiente', onclick: () => show(index + 1) }),
+    ])]
+    : [];
+
+  media.filter(node => node.tagName === 'IMG').forEach(node => onSwipe(node, delta => show(index + delta)));
+  show(0);
+
   app.replaceChildren(
     el('article', { className: 'day' }, [
-      createMedia(day, false),
+      ...media,
       el('div', { className: 'day-info' }, [
+        ...carousel,
         el('p', { className: 'day-meta' }, [
           el('time', { dateTime: day.date, textContent: formatDate(day.date) }),
           ' · ',
-          el('a', { href: day.url, textContent: 'Fuente', target: '_blank', rel: 'noopener' }),
+          source,
         ]),
-        el('p', { className: 'day-text', textContent: day.text }),
+        text,
         el('nav', {}, [
           el('button', { type: 'button', textContent: 'Compartir', onclick: event => share(day, event.currentTarget) }),
           el('a', { href: location.pathname, textContent: 'Otro', onclick: showRandom }),
@@ -90,7 +135,7 @@ function renderArchive() {
       el('section', {}, [
         el('h2', { textContent: year }),
         el('div', { className: 'archive-grid' }, yearDays.map(day =>
-          el('a', { href: `#${day.date}`, title: formatDate(day.date) }, [createMedia(day, true)]),
+          el('a', { href: `#${day.date}`, title: formatDate(day.date) }, [createMedia(day.media[0].file, day.date, true)]),
         )),
       ]),
     )),
