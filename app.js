@@ -77,7 +77,6 @@ function renderDay(day) {
 
   const media = day.media.map(item => createMedia(item.file, day.date, false));
   const source = el('a', { textContent: 'Fuente', target: '_blank', rel: 'noopener' });
-  const text = el('p', { className: 'day-text' });
   const counter = el('span');
   let index = 0;
 
@@ -91,7 +90,6 @@ function renderDay(day) {
       }
     });
     source.href = day.media[index].url;
-    text.textContent = day.media[index].text;
     counter.textContent = `${index + 1}/${media.length}`;
   }
 
@@ -116,7 +114,6 @@ function renderDay(day) {
           ' · ',
           source,
         ]),
-        text,
         el('nav', {}, [
           el('button', { type: 'button', textContent: 'Compartir', onclick: event => share(day, event.currentTarget) }),
           el('a', { href: location.pathname, textContent: 'Otro', onclick: showRandom }),

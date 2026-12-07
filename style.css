@@ -95,13 +95,6 @@ footer p {
   cursor: pointer;
 }
 
-.day-text {
-  margin: 0.5em 0;
-  font-size: 1.5em;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-
 nav {
   display: flex;
   flex-wrap: wrap;
