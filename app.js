@@ -57,7 +57,7 @@ function createMedia(file, date, isThumbnail) {
 
   return isThumbnail
     ? el('img', { src: file, alt: formatDate(date), loading: 'lazy' })
-    : el('img', { src: file, alt: `Buenos días del ${formatDate(date)}`, className: 'day-media' });
+    : el('img', { src: file, alt: `¡Buenos días! · ${formatDate(date)}`, className: 'day-media' });
 }
 
 function onSwipe(node, callback) {
@@ -93,7 +93,7 @@ async function share(day, button) {
 
 function renderDay(day) {
   shownDate = day.date;
-  document.title = `Buenos días · ${formatDate(day.date)}`;
+  document.title = `¡Buenos días! · ${formatDate(day.date)}`;
 
   const media = day.media.map(item => createMedia(item.file, day.date, false));
   const source = el('a', { textContent: 'Fuente', target: '_blank', rel: 'noopener' });
@@ -145,7 +145,7 @@ function renderDay(day) {
 }
 
 function renderAbout() {
-  document.title = 'Buenos días · Acerca de';
+  document.title = '¡Buenos días! · Acerca de';
   app.replaceChildren(
     el('section', { className: 'about' }, [
       document.getElementById('acerca').content.cloneNode(true),
@@ -154,7 +154,7 @@ function renderAbout() {
 }
 
 function renderArchive() {
-  document.title = 'Buenos días · Archivo';
+  document.title = '¡Buenos días! · Archivo';
   lazyVideos.disconnect();
   const years = Map.groupBy(days, day => day.date.slice(0, 4));
   app.replaceChildren(
